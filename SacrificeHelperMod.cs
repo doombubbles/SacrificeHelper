@@ -45,6 +45,14 @@ public class SacrificeHelperMod : BloonsTD6Mod
         requiresRestart = true
     };
 
+    public static readonly ModSettingBool CustomizeParagonCalculations = new(false)
+    {
+        displayName = "Customize Paragon Calculations",
+        description =
+            "Whether to apply any of the settings below to modify the numbers powering paragon degree calculation",
+        icon = VanillaSprites.ParagonIcon
+    };
+
     public static readonly ModSettingDouble SliderContributionPenalty = new(0.05f)
     {
         description = "The popup added in BTD6 v39 comes with a default 5% penalty to manually invested cash.\n" +
@@ -57,7 +65,7 @@ public class SacrificeHelperMod : BloonsTD6Mod
 
     public static readonly ModSettingCategory ParagonPowerMaximums = new("Paragon Power Maximums");
 
-    public static readonly ModSettingInt MaxPowerFromPops = new(90000)
+    public static readonly ModSettingInt MaxPowerFromPops = new(125000)
     {
         displayName = "Max Paragon Power From Pops\n(-1 for unlimited)",
         min = -1,
@@ -66,7 +74,7 @@ public class SacrificeHelperMod : BloonsTD6Mod
         category = ParagonPowerMaximums,
     };
 
-    public static readonly ModSettingInt MaxPowerFromCash = new(60000)
+    public static readonly ModSettingInt MaxPowerFromCash = new(80000)
     {
         displayName = "Max Paragon Power From Cash\n(-1 for unlimited)",
         min = -1,
@@ -75,7 +83,7 @@ public class SacrificeHelperMod : BloonsTD6Mod
         category = ParagonPowerMaximums
     };
 
-    public static readonly ModSettingInt MaxPowerFromNonTier5s = new(10000)
+    public static readonly ModSettingInt MaxPowerFromNonTier5s = new(0)
     {
         displayName = "Max Paragon Power From Non Tier 5s\n(-1 for unlimited)",
         min = -1,
@@ -162,36 +170,39 @@ public class SacrificeHelperMod : BloonsTD6Mod
     {
         var degreeData = result.paragonDegreeDataModel;
 
-        degreeData.maxPowerFromPops = MaxPowerFromPops;
-        if (degreeData.maxPowerFromPops < 0)
+        if (CustomizeParagonCalculations)
         {
-            degreeData.maxPowerFromPops = degreeData.MaxInvestment;
+            degreeData.maxPowerFromPops = MaxPowerFromPops;
+            if (degreeData.maxPowerFromPops < 0)
+            {
+                degreeData.maxPowerFromPops = degreeData.MaxInvestment;
+            }
+
+            degreeData.maxPowerFromMoneySpent = MaxPowerFromCash;
+            if (degreeData.maxPowerFromMoneySpent < 0)
+            {
+                degreeData.maxPowerFromMoneySpent = degreeData.MaxInvestment;
+            }
+
+            degreeData.maxPowerFromNonTier5Count = MaxPowerFromNonTier5s;
+            if (degreeData.maxPowerFromNonTier5Count < 0)
+            {
+                degreeData.maxPowerFromNonTier5Count = degreeData.MaxInvestment;
+            }
+
+            degreeData.maxPowerFromTier5Count = MaxPowerFromTier5s;
+            if (degreeData.maxPowerFromTier5Count < 0)
+            {
+                degreeData.maxPowerFromTier5Count = degreeData.MaxInvestment;
+            }
+
+            degreeData.popsOverX = PopsScaleFactor;
+            degreeData.moneySpentOverX = CashScaleFactor;
+            degreeData.nonTier5TowersMultByX = NonTier5ScaleFactor;
+            degreeData.tier5TowersMultByX = Tier5ScaleFactor;
+
+            degreeData.paidContributionPenalty = SliderContributionPenalty;
         }
-
-        degreeData.maxPowerFromMoneySpent = MaxPowerFromCash;
-        if (degreeData.maxPowerFromMoneySpent < 0)
-        {
-            degreeData.maxPowerFromMoneySpent = degreeData.MaxInvestment;
-        }
-
-        degreeData.maxPowerFromNonTier5Count = MaxPowerFromNonTier5s;
-        if (degreeData.maxPowerFromNonTier5Count < 0)
-        {
-            degreeData.maxPowerFromNonTier5Count = degreeData.MaxInvestment;
-        }
-
-        degreeData.maxPowerFromTier5Count = MaxPowerFromTier5s;
-        if (degreeData.maxPowerFromTier5Count < 0)
-        {
-            degreeData.maxPowerFromTier5Count = degreeData.MaxInvestment;
-        }
-
-        degreeData.popsOverX = PopsScaleFactor;
-        degreeData.moneySpentOverX = CashScaleFactor;
-        degreeData.nonTier5TowersMultByX = NonTier5ScaleFactor;
-        degreeData.tier5TowersMultByX = Tier5ScaleFactor;
-
-        degreeData.paidContributionPenalty = SliderContributionPenalty;
 
         templeSacrificesOff = false;
 

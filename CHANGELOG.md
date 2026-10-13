@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.4.9] - 2026-10-13
+
+- Updated default values of the paragon degree calculation customization settings to match the v57 changes
+- Added a new setting CustomizeParagonCalculations that controls whether any of those settings even try to apply at all
+
 ## [2.4.8] - 2026-08-10
 
 - Added a toggle setting for the Four-Category Sun Temple Sacrifices feature, disabled by default
@@ -84,7 +89,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated to Mod Helper 3.0
 - Fixed for BTD6 v32.0
 
-[unreleased]: https://github.com/doombubbles/SacrificeHelper/compare/2.4.8...HEAD
+[unreleased]: https://github.com/doombubbles/SacrificeHelper/compare/2.4.9...HEAD
+[2.4.9]: https://github.com/doombubbles/SacrificeHelper/compare/2.4.8...2.4.9
 [2.4.8]: https://github.com/doombubbles/SacrificeHelper/compare/2.4.7...2.4.8
 [2.4.7]: https://github.com/doombubbles/SacrificeHelper/compare/2.4.6...2.4.7
 [2.4.6]: https://github.com/doombubbles/SacrificeHelper/compare/2.4.5...2.4.6
