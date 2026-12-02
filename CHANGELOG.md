@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-12-01
+
+- Removed the custom paragon Degree Indicator in the poup in favor of NK's new built-in one
+- Added settings (default true) to always show NK's paragon degree / temple sacrifice predictions without their MKs
+  - Also an UncappedParagonDegreePrediction setting to not cap the prediction at your highest achieved degree
+- Old tower selection menu paragon / temple indicators are now behind OldParagonSacrificeInfo / OldTempleSacrificeInfo (default false)
+  - The temple sacrifice toggle button still always shows
+
 ## [2.4.9] - 2026-10-13
 
 - Updated default values of the paragon degree calculation customization settings to match the v57 changes
@@ -89,7 +97,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated to Mod Helper 3.0
 - Fixed for BTD6 v32.0
 
-[unreleased]: https://github.com/doombubbles/SacrificeHelper/compare/2.4.9...HEAD
+[unreleased]: https://github.com/doombubbles/SacrificeHelper/compare/2.5.0...HEAD
+[2.5.0]: https://github.com/doombubbles/SacrificeHelper/compare/2.4.9...2.5.0
 [2.4.9]: https://github.com/doombubbles/SacrificeHelper/compare/2.4.8...2.4.9
 [2.4.8]: https://github.com/doombubbles/SacrificeHelper/compare/2.4.7...2.4.8
 [2.4.7]: https://github.com/doombubbles/SacrificeHelper/compare/2.4.6...2.4.7
