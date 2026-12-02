@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.5.1] - 2026-12-01
+
+- Additional fixes to work with Paragonomics for v58
+
 ## [2.5.0] - 2026-12-01
 
 - Removed the custom paragon Degree Indicator in the poup in favor of NK's new built-in one
@@ -97,7 +101,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated to Mod Helper 3.0
 - Fixed for BTD6 v32.0
 
-[unreleased]: https://github.com/doombubbles/SacrificeHelper/compare/2.5.0...HEAD
+[unreleased]: https://github.com/doombubbles/SacrificeHelper/compare/2.5.1...HEAD
+[2.5.1]: https://github.com/doombubbles/SacrificeHelper/compare/2.5.0...2.5.1
 [2.5.0]: https://github.com/doombubbles/SacrificeHelper/compare/2.4.9...2.5.0
 [2.4.9]: https://github.com/doombubbles/SacrificeHelper/compare/2.4.8...2.4.9
 [2.4.8]: https://github.com/doombubbles/SacrificeHelper/compare/2.4.7...2.4.8

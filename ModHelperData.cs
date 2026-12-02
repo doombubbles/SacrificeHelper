@@ -3,7 +3,7 @@
 public static class ModHelperData
 {
     public const string WorksOnVersion = "58.0";
-    public const string Version = "2.5.0";
+    public const string Version = "2.5.1";
     public const string Name = "Sacrifice Helper";
 
     public const string Description =
